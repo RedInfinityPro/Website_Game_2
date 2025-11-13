@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="assets\css\index.css">
+    <link rel="stylesheet" type="text/css" href="assets\css\windows.css">
+</head>
+
+<body>
+    <dev class="container">
+        <dev class="bottom_panel" onload="updateLevel()">
+            <button id="shopIcon" class="bottomIcon" onclick="showForm('store_panel')">
+                <i class="fa fa-shop" aria-hidden="true"></i>
+            </button>
+            <button id="boxIcon" class="bottomIcon" onclick="showForm('inventory_panel')">
+                <i class="fa fa-box" aria-hidden="true"></i>
+            </button>
+            <button id="arrowIcon" class="bottomIcon" onclick="showForm('level_panel')">
+                <i class="fa fa-arrow-up" aria-hidden="true"></i>
+            </button>
+        </dev>
+    </dev>
+
+    <!-- store -->
+    <div class="popup-form" id="store_panel">
+        <div class="form-container theme-store" onload="UpdateForm('store')">
+            <span class="close-btn" onclick="closeForm('store_panel')">&times;</span>
+            <h2><i class="fa fa-shop"></i> Shop</h2>
+            <div class="shop-content">
+                <div class="grid-section">
+                    <h3>Store</h3>
+                    <div class="display_money">
+                        <label id="story_money"></label>
+                        <i class="fa fa-coins" aria-hidden="true"></i>
+                    </div>
+                    <div class="grid-container" id="store_grid">
+                    </div>
+                </div>
+                <div class="grid-section">
+                    <h3>Player</h3>
+                    <div class="display_money">
+                        <label id="player_money"></label>
+                        <i class="fa fa-coins" aria-hidden="true"></i>
+                    </div>
+                    <div class="grid-container" id="player_grid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- inventory -->
+    <div class="popup-form" id="inventory_panel">
+        <div class="form-container theme-inventory" onload="UpdateForm('inventory')">
+            <span class="close-btn" onclick="closeForm('inventory_panel')">&times;</span>
+            <h2><i class="fa fa-box"></i> Player Inventory</h2>
+            <div class="inventory-content">
+                <div class="display_money">
+                    <label id="player_money"></label>
+                    <i class="fa fa-coins" aria-hidden="true"></i>
+                </div>
+                <div class="grid-section">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- level up -->
+    <div class="popup-form" id="level_panel">
+        <div class="form-container theme-level" onload="UpdateForm('level')">
+            <span class="close-btn" onclick="closeForm('level_panel')">&times;</span>
+            <h2><i class="fa fa-arrow-up"></i> Level Up</h2>
+            <div class="level-content">
+                <div class="level-info">
+                    <h3>Current Level: <span id="current_level"></span></h3>
+                    <h4>Experience: <span id="current_xp"></span></h4>
+                </div>
+                <div class="level-progress">
+                    <div class="xp-bar">
+                        <div class="xp-fill" style="width: 84%;"></div>
+                    </div>
+                </div>
+                <div class="level-buttons">
+                    <button class="level-btn"><i class="fa fa-bolt"></i> Increase Strength</button>
+                    <button class="level-btn"><i class="fa fa-brain"></i> Improve Intelligence</button>
+                    <button class="level-btn"><i class="fa fa-heart"></i> Boost Vitality</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets\javaScript\itemsDatabase.js"></script>
+    <script src="assets\javaScript\index.js"></script>
+    <script src="assets\javaScript\windows.js"></script>
+</body>
+
+</html>
